@@ -1,0 +1,20 @@
+<article class="equipo" [attr.data-modelo]="producto.nombre">
+  <div class="tarjeta">
+    <span class="imagen-producto principal" aria-hidden="true"></span>
+    <span class="familia">Computadoras</span>
+    <h3 class="nombre">{{ producto.nombre }}</h3>
+    <div class="pie">
+      <strong>{{ producto.precio | currency:'USD' }}</strong>
+      <span class="existencias" aria-live="polite">
+        @if (producto.stock === 0) {
+          <b>Agotado</b>
+        } @else {
+          {{ producto.stock }} {{ producto.stock === 1 ? 'disponible' : 'disponibles' }}
+        }
+      </span>
+    </div>
+  </div>
+  <button class="anadir" type="button" [disabled]="producto.stock === 0"
+          [attr.aria-label]="'Comprar ' + producto.nombre"
+          (click)="compra.emit(producto.id)">Comprar</button>
+</article>

@@ -1,0 +1,55 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #fbf6f1; color: #253d35; font: 16px/1.5 "Segoe UI", sans-serif; }
+header, main { width: min(1180px, 94%); margin: auto; }
+main { padding-bottom: 48px; }
+.cabecera { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
+.cabecera b { font: bold 22px Consolas, monospace; }
+.cabecera b span { color: #a64b72; }
+.cabecera a { color: inherit; font-weight: 650; }
+.paisaje {
+  display: flex; align-items: center; min-height: clamp(260px, 34vw, 400px); padding: 5%;
+  border: 1px solid #ddbac4; border-radius: 20px; box-shadow: 0 6px #e9dcda;
+  background: linear-gradient(90deg, #fff2e8 3%, #fff2e8f5 29%, #fff2e866 49%, transparent 62%),
+    url('./fotos/cerezos.png') right 60% / 65% auto no-repeat, #fff2e8;
+}
+.paisaje h1 { font: bold clamp(38px, 5.6vw, 78px)/.96 Consolas, monospace; letter-spacing: -.065em; margin: 0 0 18px; }
+.paisaje em { font-style: normal; color: #8d3f63; }
+.paisaje p { max-width: 23ch; font-weight: 550; }
+.explorar, button {
+  display: inline-block; border: 0; padding: 10px 16px; color: white; background: #345b46;
+  border-radius: 8px; font: inherit; font-weight: 650; cursor: pointer; text-decoration: none;
+}
+.explorar { border-radius: 4px; box-shadow: 3px 3px #1b392c; }
+:focus-visible { outline: 3px solid #2577ab; outline-offset: 3px; }
+.catalogo-laptops { margin-top: 36px; scroll-margin-top: 12px; }
+h2 { font: bold clamp(21px, 3vw, 32px)/1.15 Consolas, monospace; margin: 0 0 18px; }
+.equipos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.equipo {
+  display: flex; flex-direction: column; height: 100%; overflow: hidden; background: #fffefa;
+  border: 1px solid #e0d5cc; border-radius: 14px; box-shadow: 0 3px #e5dad3;
+}
+.tarjeta { display: grid; flex: 1; grid-template-rows: 150px auto 1fr auto; }
+.imagen-producto { background: white var(--foto) center / contain no-repeat; background-origin: content-box; padding: 10px; border-bottom: 3px solid #e3eddd; }
+.familia { margin: 14px 14px 0; color: #596456; font: 600 11px Consolas, monospace; text-transform: uppercase; letter-spacing: .08em; }
+.nombre { margin: 0; padding: 4px 14px; font-size: 16px; line-height: 1.3; }
+.pie { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 7px 14px 14px; }
+.pie strong { font-size: 20px; }
+.existencias { color: #446c3c; font-size: 13px; }
+.existencias b { color: #843c5b; }
+.anadir { margin: 2px 14px 14px; background: #843c5b; }
+.anadir:disabled { background: #687566; opacity: .72; cursor: default; }
+[data-modelo*="IdeaPad"] { --foto: url('./fotos/lenovo-abierta.png'); }
+[data-modelo*="Pavilion"] { --foto: url('./fotos/hp.webp'); }
+[data-modelo*="Inspiron"] { --foto: url('./fotos/dell.webp'); }
+[data-modelo*="Aspire"] { --foto: url('./fotos/acer.webp'); }
+[data-modelo*="VivoBook"] { --foto: url('./fotos/vivo.webp'); }
+[data-modelo*="NUC"] { --foto: url('./fotos/articulo-0.webp'); }
+[data-modelo*="OptiPlex"] { --foto: url('./fotos/articulo-1.webp'); }
+[data-modelo*="ProDesk"] { --foto: url('./fotos/articulo-2.webp'); }
+@media (max-width: 790px) { .equipos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) {
+  .paisaje { align-items: start; min-height: 315px; padding: 18px;
+    background: linear-gradient(180deg, #fff2e8f0, #fff2e8bf 34%, transparent 72%),
+      url('./fotos/cerezos.png') center / cover; }
+}
+@media (max-width: 390px) { .equipos { grid-template-columns: 1fr; } }

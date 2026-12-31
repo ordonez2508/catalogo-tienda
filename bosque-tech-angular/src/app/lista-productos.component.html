@@ -1,0 +1,21 @@
+<header class="cabecera">
+  <b><span aria-hidden="true">▧</span> Bosque Tech</b>
+  <nav aria-label="Navegación principal"><a href="#catalogo">Tienda</a></nav>
+</header>
+<main>
+  <section class="paisaje">
+    <div>
+      <h1>Tecnología<br>entre <em>cerezos.</em></h1>
+      <p>Arme su equipo para la próxima partida.</p>
+      <a class="explorar" href="#catalogo">Explorar la tienda ↓</a>
+    </div>
+  </section>
+  <section id="catalogo" class="catalogo-laptops" aria-labelledby="titulo-catalogo">
+    <h2 id="titulo-catalogo">Catálogo del bosque</h2>
+    <div class="equipos">
+      @for (producto of productos; track producto.id) {
+        <app-tarjeta-producto [producto]="producto" (compra)="comprar($event)" />
+      }
+    </div>
+  </section>
+</main>
